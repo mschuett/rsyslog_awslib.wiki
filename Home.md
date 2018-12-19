@@ -20,17 +20,18 @@ Had an error loading the plugin.
 
 # Common error messages
 
-## Missing AWS Credentials
+## Missing Authentication Token
 
-RSyslog error:
 ```
 main Q:Reg/w0  : omawslogs.c: omawslogs: createWrkrInstance
 main Q:Reg/w0  : omawslogs.c: omawslogs: program error, aws_logs_ensure returned 1 with msg 'Error querying for group rsyslog: Missing Authentication Token'
 ```
 
-Ensure you have the right credentials in `$HOME/.aws`, and/or set the correct environment variables like `AWS_PROFILE`. On EC2 ensure the instance has the right instance profile to grant access to CloudWatch Logs.
+In this case the AWS client does not use any or not the correct credentials.
+On EC2 ensure the instance has the right instance profile to grant access to CloudWatch Logs.
+On any other system ensure you have the right account credentials configured in `$HOME/.aws`, and/or set the correct environment variables like `AWS_PROFILE`.
 
-## Mixing Debug and Release Libraries
+## undefined symbol: _ZTIN3Aws35AmazonSerializableWebServiceRequestE
 
 ```
 main thread    : modules.c: loading module '/usr/lib/rsyslog/omawslogs.so'
