@@ -1,22 +1,8 @@
 # Distribution Support
 
-Due to the multiple C libraries and compile options I find it difficult to tell which systems could or should be supported.
-I would like to support Ubuntu and Amazon Linux, because I have the impression those are the most widely used distributions on EC2.
+Due to the multiple C libraries and compile options I find it difficult to tell which systems could or should be supported. For the proof of concept I decide to test with Ubuntu 18.04, because it includes a relatively recent Rsyslog version.
 
-## Ubuntu 18.04 :heavy_check_mark:
-
-Successfully tested. -- The `build_and_install.sh` works as is.
-
-## Debian 9 (Stretch) :x:
-
-The `build_and_install.sh` works, but I cannot load the plugin. Error is:
-`could not load module '/usr/lib/x86_64-linux-gnu/rsyslog/omawslogs.so', dlopen: /usr/lib/x86_64-linux-gnu/rsyslog/omawslogs.so: undefined symbol: r_dbgprintf`.
-
-I manually rebuild the plugin with `./configure --disable-debug ...`, but the error stayed the same.
-
-## Amazon Linux 2 :x:
-
-Had an error loading the plugin.
+I managed to build it on Amazon Linux 2 and it _should_ work on Debian 9 as well.
 
 # Common error messages
 
